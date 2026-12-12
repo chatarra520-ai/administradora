@@ -1,0 +1,1001 @@
+/* =========================================================
+   1. TOKENS — todo lo que se cambia vive aquí
+   ========================================================= */
+:root {
+   --header-h: 64px;
+   --naranja-texto: #9a4f00;
+   --tinta: #161c20;
+   --tinta-suave: #41484c;
+   --linea: #c1c7cc;
+   --fondo: #fbfcff;
+   --fondo-calido: #faf8f5;
+   --fondo-gris: #f3f5f8;
+
+   /* Tipografía: cambia solo estas dos líneas (y el <link> de fuentes en el HTML) */
+   --fuente-titulo: "Playfair", Georgia, serif;
+   --fuente-texto: "Red Hat Text", system-ui, sans-serif;
+
+   /* Escala: 5 roles */
+   --t-hero: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+   --t-titulo: clamp(1.625rem, 1.38rem + 1.087vw, 2.25rem);
+   --t-subtitulo: 1.125rem;
+   --t-texto: 1rem;
+   --t-etiqueta: .875rem;
+
+   /* Espacio */
+   --e1: 4px;
+   --e2: 8px;
+   --e3: 16px;
+   --e4: 24px;
+   --e5: 32px;
+   --seccion: clamp(48px, 6vw, 72px);
+   --margen: 24px;
+   --ancho: 1280px;
+
+   /* Forma y movimiento */
+   --radio-s: 4px;
+   --radio-m: 8px;
+   --radio-l: 12px;
+   --transicion: 150ms cubic-bezier(.2, 0, 0, 1);
+}
+
+/* Modificadores de color: cada uno define el color de acento y sus derivados */
+.c-naranja {
+   --c: var(--naranja);
+   --c-suave: var(--naranja-suave);
+   --c-sobre: var(--tinta);
+   --c-texto: var(--naranja-texto);
+}
+
+.c-verde {
+   --c: var(--verde);
+   --c-suave: var(--verde-suave);
+   --c-sobre: var(--blanco);
+   --c-texto: var(--verde);
+}
+
+.c-azul {
+   --c: var(--azul-petroleo);
+   --c-suave: var(--azul-suave);
+   --c-sobre: var(--blanco);
+   --c-texto: var(--azul-petroleo);
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*,
+*::before,
+*::after {
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
+}
+
+html {
+   scroll-behavior: smooth;
+   scroll-padding-top: var(--header-h);
+}
+
+body {
+   background: var(--fondo);
+   -webkit-font-smoothing: antialiased;
+}
+
+img {
+   display: block;
+   max-width: 100%;
+}
+
+.logo img {
+   transition: filter 0.2s ease;
+}
+
+.logo:hover img,
+.logo:focus-visible img {
+   filter: brightness(1.1);
+}
+
+a {
+   color: inherit;
+}
+
+a {
+   text-decoration: none;
+   font-family: var(--txt);
+   font-size: clamp(1rem, 0.909rem + 0.4545vw, 1.25rem);
+}
+
+a:visited {
+   text-decoration: none;
+}
+
+a:hover {
+   text-decoration: none;
+}
+
+a:focus-visible {
+   text-decoration: none;
+}
+
+a:active {
+   text-decoration: none;
+}
+
+:focus-visible {
+   outline: 3px solid var(--azul-petroleo);
+   outline-offset: 3px;
+}
+
+.subtitulo {
+   font-size: var(--title);
+   font-weight: 600;
+   line-height: 1.45;
+}
+
+
+
+.material-symbols-outlined {
+   display: inline-block;
+   width: 1em;
+   height: 1em;
+   line-height: 1 !important;
+   overflow: hidden;
+   white-space: nowrap;
+   vertical-align: middle;
+}
+
+/* =========================================================
+   3. LAYOUT
+   ========================================================= */
+.contenedor {
+   max-width: var(--ancho);
+   margin-inline: auto;
+   padding-inline: var(--margen);
+}
+
+.seccion {
+   padding-block: var(--seccion);
+   border-bottom: 1px solid var(--linea);
+}
+
+.seccion--calida {
+   background: var(--fondo-calido);
+}
+
+.seccion--gris {
+   background: var(--fondo-gris);
+}
+
+.rejilla {
+   display: grid;
+   gap: var(--e5);
+   align-items: center;
+}
+
+
+
+
+.movil-despues {
+   order: 2;
+}
+
+@media (min-width: 64em) {
+   .rejilla--5-7 {
+      grid-template-columns: 5fr 7fr;
+   }
+
+   .rejilla--7-5 {
+      grid-template-columns: 7fr 5fr;
+   }
+
+   .rejilla--4-8 {
+      grid-template-columns: 4fr 8fr;
+      align-items: start;
+   }
+
+   .movil-despues {
+      order: 0;
+   }
+}
+
+/* Título de sección con barra de acento (el color viene de --barra) */
+.titulo-seccion::before {
+   content: "";
+   display: block;
+   width: 48px;
+   height: 4px;
+   margin-bottom: var(--e2);
+   background: var(--barra, var(--naranja));
+}
+
+/* =========================================================
+   4. COMPONENTES
+   ========================================================= */
+/* Botones */
+
+
+/* Caja con borde */
+.caja {
+   background: var(--fondo);
+   border: 1px solid var(--linea);
+   border-radius: var(--radio-m);
+   padding: var(--e4);
+   font-family: var(--serif);
+   line-height: 1.3;
+}
+
+.tarjeta-cabecera {
+   display: flex;
+   align-items: center;
+   gap: 1rem;
+}
+
+.tarjeta-servicio .etiqueta {
+   margin: 0;
+   font-size: 0.9rem;
+   font-family: var(--serif);
+   font-weight: 400;
+   line-height: inherit;
+}
+
+.finanzas {
+   color: var(--azul-petroleo);
+}
+
+.normatividad {
+   color: var(--naranja);
+}
+
+.conservacion {
+   color: var(--verde)
+}
+
+/* Imagen en marco */
+.marco {
+   overflow: hidden;
+   border: 1px solid var(--linea);
+   border-radius: var(--radio-l);
+   background: var(--fondo-gris);
+}
+
+.marco img {
+   width: 100%;
+   object-fit: cover;
+}
+
+/* Ícono en cuadro */
+.icono {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   flex: none;
+   width: 40px;
+   height: 40px;
+   border-radius: var(--radio-s);
+   background: var(--c);
+   color: var(--c-sobre);
+}
+
+.icono--suave {
+   background: var(--c-suave);
+   color: var(--tinta);
+   width: 36px;
+   height: 36px;
+}
+
+/* =========================================================
+   5. CABECERA
+   ========================================================= */
+.cabecera {
+   position: sticky;
+   top: 0;
+   z-index: 40;
+   height: var(--header-h);
+   background: var(--blanco);
+   border-bottom: 1px solid var(--linea);
+}
+
+.cabecera .contenedor {
+   height: 100%;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: var(--e4);
+}
+
+.cabecera img {
+   height: 44px;
+   width: auto;
+}
+
+/* =========================================================
+   6. CARRUSEL (la altura la da la proporción: fluido)
+   ========================================================= */
+.carrusel {
+   position: relative;
+   overflow: hidden;
+   display: grid;
+   background: #333;
+}
+
+.slide {
+   grid-area: 1 / 1;
+   position: relative;
+   aspect-ratio: 1916 / 918;
+   background: #333;
+   opacity: 0;
+   visibility: hidden;
+   transition: opacity .9s ease, visibility .9s;
+}
+
+.slide.activo {
+   opacity: 1;
+   visibility: visible;
+}
+
+.slide>img {
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+}
+
+.tarjeta {
+   position: absolute;
+   z-index: 2;
+   bottom: 25%;
+   left: max(12px, calc((100% - var(--ancho)) / 2 + var(--margen)));
+   width: min(560px, calc(100% - 24px));
+   padding: clamp(12px, 2vw, 28px);
+   border-radius: var(--radio-l);
+   background-color: #161c2066;
+   backdrop-filter: blur(3px);
+
+}
+
+.tarjeta .etiqueta {
+   display: inline-block;
+   padding-bottom: 4px;
+   margin-bottom: clamp(8px, 1.5vw, 20px);
+   border-bottom: 2px solid var(--verde);
+}
+
+.tarjeta h1 {
+   color: var(--naranja);
+   margin-bottom: clamp(10px, 1.8vw, 24px);
+}
+
+.acciones {
+   display: flex;
+   flex-wrap: wrap;
+   gap: var(--e2) clamp(12px, 3vw, 40px);
+}
+
+.flecha {
+   position: absolute;
+   top: 50%;
+   transform: translateY(-50%);
+   z-index: 3;
+   display: grid;
+   place-items: center;
+   width: 34px;
+   height: 34px;
+   border: 2px solid var(--blanco);
+   border-radius: 50%;
+   background: rgba(0, 0, 0, .35);
+   color: var(--blanco);
+   font-size: 1rem;
+   line-height: 1;
+   cursor: pointer;
+   transition: background var(--transicion);
+}
+
+.flecha:hover {
+   background: var(--verde);
+}
+
+.flecha.prev {
+   left: 10px;
+}
+
+.flecha.next {
+   right: 10px;
+}
+
+.puntos {
+   position: absolute;
+   z-index: 3;
+   left: 50%;
+   bottom: 10px;
+   transform: translateX(-50%);
+   display: flex;
+   gap: var(--e2);
+}
+
+.punto {
+   width: 10px;
+   height: 10px;
+   padding: 0;
+   border: 2px solid var(--blanco);
+   border-radius: 50%;
+   background: transparent;
+   cursor: pointer;
+}
+
+.punto.activo {
+   background: var(--naranja);
+   border-color: var(--naranja);
+}
+
+.carrusel :focus-visible {
+   outline-color: var(--blanco);
+}
+
+@media (max-width: 40em) {
+   .slide {
+      aspect-ratio: 4 / 3;
+   }
+
+   .flecha {
+      display: none;
+   }
+
+   .tarjeta {
+      bottom: 8%;
+      padding: 10px 12px;
+   }
+
+   .tarjeta h1 {
+      font-size: 1.25rem;
+      margin-bottom: var(--e2);
+   }
+
+   .tarjeta .etiqueta {
+      margin-bottom: var(--e2);
+   }
+
+   .tarjeta .boton {
+      padding: 7px 10px;
+      font-size: .8rem;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .slide {
+      transition: none;
+   }
+
+   html {
+      scroll-behavior: auto;
+   }
+}
+
+/* =========================================================
+   7. SECCIONES
+   ========================================================= */
+/* Presentación */
+
+
+/* Detrás de la marca */
+#detras-de-la-marca {
+   --barra: var(--verde);
+}
+
+#detras-de-la-marca .marco img {
+   height: 288px;
+}
+
+.cta-caja {
+   background-color: color-mix(in srgb, var(--verde) 10%, transparent);
+   display: flex;
+   flex-direction: column;
+   gap: var(--e3);
+}
+
+@media (min-width: 40em) {
+   .cta-caja {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+   }
+
+   .cta-caja .boton {
+      flex: none;
+   }
+}
+
+@media (min-width: 64em) {
+   #detras-de-la-marca .marco img {
+      height: 440px;
+   }
+}
+
+/* Servicios */
+.servicios-cabecera {
+   display: grid;
+   gap: var(--e4);
+   align-items: end;
+}
+
+.tarjetas {
+   display: grid;
+   gap: var(--e4);
+}
+
+.tarjeta-servicio {
+   display: flex;
+   flex-direction: column;
+   gap: var(--e3);
+}
+
+.tarjeta-servicio header {
+   display: flex;
+   align-items: center;
+   gap: var(--e3);
+}
+
+.tarjeta-servicio header .etiqueta {
+   color: var(--c-texto);
+}
+
+.servicios-imagen {
+   height: 100%;
+}
+
+.servicios-imagen img {
+   height: 100%;
+   min-height: 256px;
+}
+
+.banda {
+   display: grid;
+   gap: var(--e4);
+   align-items: center;
+   padding: var(--e4);
+   background: var(--azul-petroleo);
+   color: var(--blanco);
+   border-radius: var(--radio-m);
+}
+
+.banda .subtitulo {
+   padding-top: var(--e3);
+   border-top: 1px solid var(--linea);
+}
+
+@media (min-width: 40em) {
+   .tarjetas {
+      grid-template-columns: 1fr 1fr;
+   }
+}
+
+@media (min-width: 64em) {
+   .servicios-cabecera {
+      grid-template-columns: 7fr 5fr;
+   }
+
+   .servicios-conjunto {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: var(--e4);
+   }
+
+   .banda {
+      grid-template-columns: 8fr 4fr;
+      padding: var(--e5);
+   }
+
+   .banda .subtitulo {
+      padding: 0 0 0 var(--e4);
+      border-top: 0;
+      border-left: 1px solid var(--linea);
+      text-align: right;
+   }
+}
+
+#servicios .pila {
+   gap: var(--e5);
+}
+
+/* Por qué elegirnos */
+#por-que-elegirnos {
+   --barra: var(--verde);
+}
+
+.lista {
+   list-style: none;
+   border-block: 1px solid var(--linea);
+}
+
+.lista li {
+   display: flex;
+   align-items: flex-start;
+   gap: var(--e4);
+   padding-block: var(--e4);
+}
+
+.lista li+li {
+   border-top: 1px solid var(--linea);
+}
+
+.lista .subtitulo {
+   padding-top: var(--e1);
+}
+
+/* Cobertura */
+#cobertura {
+   --barra: var(--verde);
+}
+
+.cobertura-imagen img {
+   height: 288px;
+}
+
+.cobertura-pie {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: var(--e3);
+   padding: var(--e3) var(--e4);
+   background: var(--fondo);
+   border-top: 1px solid var(--linea);
+}
+
+.con-icono {
+   display: flex;
+   align-items: center;
+   gap: var(--e2);
+   font-size: 0.8rem;
+   font-family: var(--serif);
+
+}
+
+@media (min-width: 64em) {
+   .cobertura-imagen img {
+      height: 400px;
+   }
+}
+
+/* Contacto */
+.contacto-datos li {
+   display: flex;
+   align-items: flex-start;
+   gap: var(--e3);
+   list-style: none;
+}
+
+.contacto-datos .material-symbols-outlined {
+   flex: none;
+   margin-top: 2px;
+   font-size: 1.25rem;
+   color: var(--c);
+}
+
+.contacto-datos a:hover {
+   color: var(--azul-petroleo);
+}
+
+.formulario {
+   padding: var(--e4);
+   background: var(--fondo-gris);
+   border: 1px solid var(--linea);
+   border-radius: var(--radio-l);
+   font-family: var(--txt);
+}
+
+.formulario button {
+   font: inherit;
+}
+
+
+
+
+
+.campo {
+   display: flex;
+   flex-direction: column;
+   gap: var(--e1);
+}
+
+.campo input,
+.campo textarea {
+   width: 100%;
+   padding: var(--e2) var(--e3);
+   border: 1px solid #70757a;
+   border-radius: var(--radio-s);
+   background: var(--fondo);
+   color: var(--tinta);
+   font: inherit;
+   transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+   font-size: 0.7rem;
+   color: #70757a;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+   outline: 0;
+   border-color: var(--azul-petroleo);
+   box-shadow: 0 0 0 1px var(--azul-petroleo);
+}
+
+.campo--icono {
+   position: relative;
+}
+
+.campo--icono .material-symbols-outlined {
+   position: absolute;
+   left: 12px;
+   bottom: 10px;
+   color: var(--tinta-suave);
+   pointer-events: none;
+}
+
+.campo--icono input {
+   padding-left: 40px;
+}
+
+.form-fila {
+   display: grid;
+   gap: var(--e4);
+}
+
+.form-pie {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: var(--e3);
+   width: 100%;
+}
+
+#form-feedback {
+   color: var(--verde);
+}
+
+@media (min-width: 40em) {
+   .form-fila {
+      grid-template-columns: 1fr 1fr;
+   }
+
+   .formulario {
+      padding: var(--e5);
+   }
+}
+
+/* =========================================================
+   8. PIE
+   ========================================================= */
+.pie {
+   background: var(--tinta);
+   color: var(--blanco);
+   padding-block: var(--seccion);
+}
+
+.pie-rejilla {
+   display: grid;
+   gap: var(--e5);
+}
+
+.pie-marca {
+   flex-direction: column;
+   align-items: flex-start;
+   gap: var(--e3);
+}
+
+.pie-marca img {
+   height: 30px;
+   width: auto;
+   padding: var(--e1);
+}
+
+.pila {
+   display: flex;
+   flex-direction: column;
+   gap: var(--e4);
+}
+
+
+.pie .etiqueta.naranja {
+   color: var(--naranja);
+}
+
+.pie p,
+.pie a {
+   color: var(--linea);
+}
+
+.pie a:hover {
+   color: var(--naranja);
+}
+
+.pie-col {
+   display: flex;
+   flex-direction: column;
+   gap: var(--e2);
+}
+
+.pie-col h3 {
+   color: var(--blanco);
+   font-family: var(--fuente-texto);
+   margin-bottom: var(--e1);
+}
+
+@media (min-width: 48em) {
+   .pie-rejilla {
+      grid-template-columns: 5fr 4fr 3fr;
+   }
+}
+
+/*   ///////////////////////////contacto ////////////////////////////////    */
+a.contacto-s {
+   background-color: color-mix(in srgb, var(--verde) 20%, transparent);
+   color: color-mix(in srgb, var(--txt-color) 80%, transparent);
+   padding: 10px 35px;
+   font-size: 0.8rem;
+   border-radius: var(--radio-s);
+   transition: background-color 0.2s ease, color 0.2s ease;
+
+}
+
+a.contacto-s:hover {
+   text-decoration: none;
+   color: color-mix(in srgb, var(--txt-color) 65%, transparent);
+   background-color: color-mix(in srgb, var(--verde) 25%, transparent);
+}
+
+.contacto-f {
+   background-color: color-mix(in srgb, var(--azul-petroleo) 20%, transparent);
+   color: color-mix(in srgb, var(--txt-color) 80%, transparent);
+   padding: 10px 35px;
+   font-family: var(--txt);
+   font-size: 0.8rem;
+   border: 0;
+   border-radius: var(--radio-s);
+   cursor: pointer;
+   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.contacto-f:hover {
+   color: color-mix(in srgb, var(--txt-color) 65%, transparent);
+   background-color: color-mix(in srgb, var(--azul-petroleo) 25%, transparent);
+}
+
+.form-pie .contacto-f {
+   flex: 1 1 100%;
+   width: 100%;
+}
+
+.contacto-m {
+   background-color: color-mix(in srgb, var(--verde) 20%, transparent);
+   color: color-mix(in srgb, var(--txt-color) 80%, transparent);
+   padding: 10px 35px;
+   font-family: var(--txt);
+   font-size: 0.8rem;
+   border: 0;
+   border-radius: var(--radio-s);
+   cursor: pointer;
+   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.contacto-m:hover {
+   background-color: color-mix(in srgb, var(--verde) 25%, transparent);
+   color: color-mix(in srgb, var(--txt-color) 65%, transparent);
+}
+
+
+/*   ///////////////////////////contacto ////////////////////////////////    */
+
+
+.btn-elegirnos {
+   background-color: var(--verde);
+   color: var(--blanco);
+   padding: 10px 35px;
+   font-family: var(--txt);
+   font-size: 0.8rem;
+   border: 0;
+   border-radius: 0.4rem;
+   cursor: pointer;
+   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-elegirnos:hover {
+   background-color: color-mix(in srgb, var(--verde) 70%, transparent);
+   color: color-mix(in srgb, var(--blanco) 80%, transparent);
+}
+
+.btn-cobertura {
+   background-color: none;
+   color: var(--blanco);
+   padding: 10px 35px;
+   font-family: var(--txt);
+   font-size: 0.8rem;
+   border: 1px solid var(--blanco);
+   border-radius: 0.4rem;
+   cursor: pointer;
+   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-cobertura:hover {
+   background-color: color-mix(in srgb, var(--verde) 20%, transparent);
+   color: color-mix(in srgb, var(--blanco) 80%, transparent);
+}
+
+
+
+.color-azul {
+   color: var(--azul-petroleo);
+}
+
+.color-nar {
+   color: var(--naranja);
+}
+
+.color-verde {
+   color: var(--verde);
+}
+
+.banda p {
+   color: #ffffff;
+}
+
+.tarjeta h4 {
+   color: #ffffff;
+}
+
+.caja-datos {
+   border: 1px solid var(--linea);
+   border-radius: var(--radio-m);
+   font-family: var(--serif);
+   padding: 10px;
+   text-align: center;
+   font-size: 1rem;
+   line-height: 1.5;
+}
+
+.datos {
+   display: grid;
+   gap: var(--e3);
+}
+
+.trayectoria {
+   background-color: color-mix(in srgb, var(--verde) 5%, transparent);
+   color: var(--verde);
+}
+
+.cobertura {
+   background-color: color-mix(in srgb, var(--azul-petroleo) 5%, transparent);
+   color: var(--azul-petroleo);
+}
+
+.especialidad {
+   background-color: color-mix(in srgb, var(--naranja) 5%, transparent);
+   color: var(--naranja);
+}
+
+.etiqueta {
+   display: block;
+   color: var(--c-texto);
+}
+
+
+
+
+@media (min-width: 40em) {
+   .datos {
+      grid-template-columns: repeat(3, 1fr);
+   }
+}
+
+
+@media (max-width: 40em) {
+   .logo img {
+      width: 200px;
+      height: auto;
+   }
+}

@@ -1,0 +1,47 @@
+:root {
+    --title: 'Oswald', sans-serif;
+    --txt: 'Manrope', sans-serif;
+    --serif: 'Playfair Display', serif;
+    --naranja: #f58208;
+    --verde: #4f7a0f;
+    --azul-petroleo: #086076;
+    --blanco: #ffffff;
+    --txt-color: #232323;
+    --header-h: 64px;
+}
+
+
+
+p {
+    color: var(--txt-color);
+    font-family: var(--txt);
+    font-size: clamp(1rem, 0.909rem + 0.4545vw, 1.25rem);
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--title);
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 3;
+}
+
+h2 {
+    font-weight: 600;
+    font-size: 1.8rem;
+}
+
+h3 {
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+h4 {
+    font-weight: normal;
+    font-size: 1.25rem;
+}
