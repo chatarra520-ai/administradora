@@ -332,12 +332,12 @@ a:active {
    object-fit: cover;
 }
 
-.tarjeta {
+.txt-header {
    position: absolute;
    z-index: 2;
    bottom: 25%;
    left: max(12px, calc((100% - var(--ancho)) / 2 + var(--margen)));
-   width: min(560px, calc(100% - 24px));
+   width: min(720px, calc(100% - 24px));
    padding: clamp(12px, 2vw, 28px);
    border-radius: var(--radio-l);
    background-color: #161c2066;
@@ -345,17 +345,38 @@ a:active {
 
 }
 
-.tarjeta .etiqueta {
-   display: inline-block;
-   padding-bottom: 4px;
-   margin-bottom: clamp(8px, 1.5vw, 20px);
-   border-bottom: 2px solid var(--verde);
+.txt-header h1 {
+   color: var(--naranja);
 }
 
-.tarjeta h1 {
-   color: var(--naranja);
-   margin-bottom: clamp(10px, 1.8vw, 24px);
+.txt-header h4 {
+   color: var(--blanco);
+   position: relative;
+   /* referencia para posicionar la línea */
+   padding-bottom: 0.5rem;
+   /* espacio para que la línea no toque el texto */
 }
+
+.txt-header h4::before {
+   content: "";
+   /* sin esto el pseudo-elemento no se muestra */
+   position: absolute;
+   left: 0;
+   bottom: 0;
+   /* lo pega al borde inferior del h4 */
+   width: 90%;
+   /* largo de la línea */
+   height: 2px;
+   /* grosor */
+   background-color: var(--blanco);
+   /* mismo color que el texto */
+}
+
+
+
+
+
+
 
 .acciones {
    display: flex;
