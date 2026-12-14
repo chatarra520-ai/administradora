@@ -6,16 +6,22 @@
     --verde: #4f7a0f;
     --azul-petroleo: #086076;
     --blanco: #ffffff;
-    --txt-color: #232323;
+    --txt-color: #686868;
     --header-h: 64px;
 }
 
+body {
+    font-family: 'Manrope', sans-serif;
+    color: var(--txt-color);
+    font-size: 0.9rem;
+
+}
 
 
 p {
     color: var(--txt-color);
     font-family: var(--txt);
-    font-size: clamp(1rem, 0.909rem + 0.4545vw, 1.25rem);
+
 }
 
 h1,
@@ -38,7 +44,7 @@ h2 {
 
 h3 {
     font-weight: 600;
-    font-size: 1.25rem;
+    font-size: 1.4rem;
 }
 
 h4 {
