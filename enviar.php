@@ -4,7 +4,7 @@ declare(strict_types=1);
 /* =========================================================
    CONFIGURACIÓN — revisa estos valores antes de subir
    ========================================================= */
-const DESTINATARIOS   = ['emfadmon@gmail.com'];            // quién recibe los mensajes
+const DESTINATARIOS   = ['gouffraygit remote -v@gmail.com'];            // quién recibe los mensajes
 const REMITENTE       = 'no-responder@emfadmin.com.co';    // debe ser un correo de TU dominio/hosting
 const ASUNTO_PREFIJO  = 'Contacto web';
 const ESPERA_SEGUNDOS = 30;                                // mínimo entre envíos de una misma sesión
