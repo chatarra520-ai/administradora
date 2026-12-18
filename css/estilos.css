@@ -1246,3 +1246,154 @@ a.contacto-s:hover {
    font-weight: 600;
    text-decoration: underline;
 }
+
+/* =========================================================
+   BOTÓN FLOTANTE DE WHATSAPP + AVISO FUERA DE HORARIO
+   ========================================================= */
+.wa {
+   position: fixed;
+   right: max(16px, env(safe-area-inset-right));
+   bottom: max(16px, env(safe-area-inset-bottom));
+   z-index: 50;
+   display: flex;
+   flex-direction: column;
+   align-items: flex-end;
+   gap: var(--e3);
+   pointer-events: none;
+}
+
+.wa>* {
+   pointer-events: auto;
+}
+
+.wa-flotante {
+   display: grid;
+   place-items: center;
+   width: 56px;
+   height: 56px;
+   border-radius: 50%;
+   background: #25d366;
+   color: var(--blanco);
+   box-shadow: 0 4px 14px rgb(0 0 0 / .25);
+   transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.wa-flotante svg {
+   width: 30px;
+   height: 30px;
+}
+
+.wa-flotante:hover {
+   transform: scale(1.06);
+   box-shadow: 0 6px 18px rgb(0 0 0 / .3);
+}
+
+.wa-flotante:focus-visible,
+.wa-aviso__cerrar:focus-visible,
+.wa-aviso__accion:focus-visible {
+   outline: 3px solid var(--azul-petroleo);
+   outline-offset: 3px;
+}
+
+.wa-aviso {
+   position: relative;
+   width: min(320px, calc(100vw - 32px));
+   padding: var(--e4) var(--e4) var(--e3);
+   background: var(--blanco);
+   color: var(--tinta);
+   border: 1px solid var(--linea);
+   border-left: 4px solid var(--verde);
+   border-radius: var(--radio-l);
+   box-shadow: 0 8px 24px rgb(0 0 0 / .18);
+   font-family: var(--fuente-texto);
+   animation: wa-entrada 180ms ease-out;
+}
+
+.wa-aviso[hidden] {
+   display: none;
+}
+
+.wa-aviso__titulo {
+   margin: 0 var(--e4) var(--e2) 0;
+   font-family: var(--fuente-titulo);
+   font-size: var(--t-subtitulo);
+   font-weight: 700;
+   color: var(--azul-petroleo);
+}
+
+.wa-aviso__texto {
+   margin: 0 0 var(--e3);
+   font-size: var(--t-etiqueta);
+   line-height: 1.5;
+   color: var(--tinta-suave);
+}
+
+.wa-aviso__accion {
+   display: inline-block;
+   padding: 10px 20px;
+   border-radius: var(--radio-s);
+   background: var(--verde);
+   color: var(--blanco);
+   font-size: var(--t-etiqueta);
+   font-weight: 600;
+   text-decoration: none;
+   transition: background-color var(--transicion);
+}
+
+.wa-aviso__accion:hover {
+   background: color-mix(in srgb, var(--verde) 85%, black);
+}
+
+.wa-aviso__cerrar {
+   position: absolute;
+   top: var(--e2);
+   right: var(--e2);
+   width: 32px;
+   height: 32px;
+   border: 0;
+   border-radius: 50%;
+   background: transparent;
+   color: var(--tinta-suave);
+   font-size: 1.5rem;
+   line-height: 1;
+   cursor: pointer;
+}
+
+.wa-aviso__cerrar:hover {
+   background: var(--fondo-gris);
+}
+
+@keyframes wa-entrada {
+   from {
+      opacity: 0;
+      transform: translateY(8px);
+   }
+
+   to {
+      opacity: 1;
+      transform: none;
+   }
+}
+
+@media (min-width: 48em) {
+   .wa {
+      right: max(24px, env(safe-area-inset-right));
+      bottom: max(24px, env(safe-area-inset-bottom));
+   }
+
+   .wa-flotante {
+      width: 60px;
+      height: 60px;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+   .wa-aviso {
+      animation: none;
+   }
+
+   .wa-flotante {
+      transition: none;
+   }
+}
